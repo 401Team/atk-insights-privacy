@@ -16,16 +16,19 @@
     h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: 0.35rem; }
     h2 { font-size: 1.15rem; line-height: 1.3; margin-top: 1.75rem; }
     .meta { color: #555; font-size: 0.95rem; margin-top: 0; }
-    .lang { margin: 1.25rem 0 0; padding: 0.85rem 1rem; background: #f6f7f9; border-radius: 6px; }
-    .lang h2 { margin-top: 0; }
+    .switch { margin: 0.75rem 0 0; font-size: 0.95rem; }
+    #zh { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
     ul { padding-left: 1.25rem; }
     li { margin: 0.4rem 0; }
     code { font-size: 0.9em; }
   </style>
 </head>
 <body>
+  <p class="switch"><a href="#en">English</a> · <a href="#zh">中文</a></p>
+
+  <article class="policy" id="en" lang="en">
   <h1>ATK Insights Privacy Policy</h1>
-  <p class="meta">Effective date: October 2, 2026<br>Product: ATK Insights (Google Chrome extension)</p>
+  <p class="meta">Last updated: December 29, 2026<br>Effective date: December 29, 2026<br>Product: ATK Insights (Google Chrome extension)</p>
 
   <p>
     This Privacy Policy explains how the ATK Insights Chrome extension (“ATK Insights”, “we”, “us”) handles information when you install and use the extension.
@@ -35,7 +38,7 @@
   <h2>1. Who we are</h2>
   <p>
     ATK Insights is published by the developer account shown on the ATK Insights listing in the Chrome Web Store.
-    ATK Insights helps inspect Alibaba International shopfronts and product link quality in the browser, with connection to a backend API that you authenticate against (default or user-configured).
+    ATK Insights helps inspect Alibaba International shopfronts and product link quality in the browser, including product info mining on product detail pages you open, with connection to a backend API that you authenticate against (default or user-configured).
   </p>
 
   <h2>2. Information we process</h2>
@@ -49,11 +52,19 @@
     <li>
       <strong>Local analysis data.</strong>
       Recent link-quality, defect-scan, or sample-analysis reports and cached category schema, stored locally in your browser.
+      Product info mining builds a report locally from the product detail page you are viewing.
     </li>
     <li>
       <strong>Page information used for analysis.</strong>
       Product and shop information that is available on Alibaba International pages you open.
       This information is processed in the browser to generate analysis results.
+      Product info mining (商品信息挖掘) reads publicly visible product information on the Alibaba.com product detail page you are viewing and builds a report locally.
+      It may also show that shop’s showcase products.
+    </li>
+    <li>
+      <strong>Showcase product lists.</strong>
+      When product info mining shows a shop’s showcase products, ATK Insights requests that shop’s public <code>featureproductlist</code> pages and caches the result locally for 30 minutes per shop domain.
+      Shop insights reports may show the same publicly listed showcase products, using the same local cache.
     </li>
     <li>
       <strong>Seller session cookies (feature-specific).</strong>
@@ -63,12 +74,13 @@
   </ul>
   <p>
     Core diagnostic features require completing auth in Options (login or access token) so that rules can be loaded from the business backend and cached locally.
+    Credentials and reports are stored only locally by default.
   </p>
 
   <h2>3. How we use information</h2>
   <p>We use the information described above only to:</p>
   <ul>
-    <li>provide shop insights, link quality checks, link defect scanning, and sample / batch analysis;</li>
+    <li>provide shop insights, product info mining, link quality checks, link defect scanning, and sample / batch analysis;</li>
     <li>sync evaluate / defect rules and category schema with the backend API that you authenticate against;</li>
     <li>remember your preferences and recent local reports on your device.</li>
   </ul>
@@ -84,9 +96,17 @@
       used to read pages and call endpoints required for ATK Insights features on product, shop, and group pages.
     </li>
     <li>
+      <strong>Shop showcase pages</strong> (the shop’s public <code>featureproductlist</code> pages on its Alibaba International domain):
+      requested when ATK Insights shows that shop’s showcase products, including for product info mining.
+      The direct request does not send cookies and does not use your ATK Insights credentials.
+      If that request cannot be read, ATK Insights may open the same public page in a temporary tab to read the publicly visible list.
+      Results are cached locally for 30 minutes per shop domain.
+    </li>
+    <li>
       <strong>Your configured API host</strong> (default <code>https://dts.3biu.cn</code>, or another host you save):
       used after auth succeeds and any required host permission is granted.
       Requests use your token to call GraphQL APIs that you control or that your organization operates.
+      Rules are loaded from this backend and cached locally.
     </li>
   </ul>
   <p>
@@ -96,6 +116,7 @@
   <h2>5. Storage and retention</h2>
   <p>
     Settings and local caches remain on your device until you clear extension data, remove local caches in ATK Insights Options, or uninstall the extension.
+    Showcase lists are cached locally for 30 minutes per shop domain.
     We do not operate a separate ATK Insights cloud account database for end users beyond the backend your organization configures.
     Any server-side retention for a connected API is governed by the operator of that API.
   </p>
@@ -117,7 +138,7 @@
   <h2>8. Changes to this Policy</h2>
   <p>
     We may update this Privacy Policy from time to time.
-    The “Effective date” at the top of this page will be revised when changes are posted.
+    The “Last updated” and “Effective date” at the top of this page will be revised when changes are posted.
     Continued use of ATK Insights after an update constitutes acceptance of the revised Policy.
   </p>
 
@@ -126,21 +147,127 @@
     For privacy questions about ATK Insights, contact the publisher using the support or contact details
     shown on the ATK Insights Chrome Web Store listing.
   </p>
+  </article>
 
-  <div class="lang" lang="zh-CN">
-    <h2>中文摘要</h2>
+  <article id="zh" lang="zh-CN">
+    <h1>ATK Insights 隐私政策</h1>
+    <p class="meta">最近更新：2026-12-29<br>生效日期：2026-12-29<br>产品：ATK Insights（Google Chrome 扩展）</p>
     <p>
-      ATK Insights 是一款 Chrome 扩展，用于在浏览器内提供阿里国际站店铺洞察与商品链接质量 / 缺陷检查，并可按你的登录或令牌连接业务后台接口。
+      本隐私政策说明 ATK Insights Chrome 扩展（“ATK Insights”、“我们”）在你安装和使用扩展时如何处理信息。
+      使用 ATK Insights，即表示你同意本政策。
     </p>
+
+    <h2>1. 我们是谁</h2>
+    <p>
+      ATK Insights 由 Chrome 网上应用店中 ATK Insights 详情页所示的开发者账号发布。
+      ATK Insights 用于在浏览器内查看阿里国际站店铺与商品链接质量，包括你打开的商品详情页上的商品信息挖掘，并可按你完成鉴权的业务后台接口连接（默认地址或你自行配置的地址）。
+    </p>
+
+    <h2>2. 我们处理的信息</h2>
+    <p>视你如何使用 ATK Insights，我们可能处理以下类别的信息：</p>
     <ul>
-      <li>你填写的 API 地址、Token / 登录凭据与偏好设置保存在本机扩展存储中。</li>
-      <li>分析报告与类目 Schema 缓存默认仅保存在本机。</li>
-      <li>分析过程会处理你打开的阿里国际站页面上的公开商品/店铺信息。</li>
-      <li>仅在你使用类目 Schema 补采等相关功能时，才会使用卖家登录 Cookie。</li>
-      <li>我们不出售个人数据，不将扩展数据用于无关广告。</li>
-      <li>须先在选项页完成登录或填写访问令牌后方可使用核心诊断功能；也可退出登录、清理本机缓存，或卸载扩展以清除本地数据。</li>
+      <li>
+        <strong>你提供的配置与凭据。</strong>
+        API 地址（在可编辑时）、用于获取令牌的访问令牌或登录凭据，以及日志级别、已选评估 / 缺陷规则等偏好。
+        这些值保存在你设备上的 Chrome 扩展存储中。
+      </li>
+      <li>
+        <strong>本机分析数据。</strong>
+        最近的链接质量、缺陷扫描或抽样分析报告，以及类目 Schema 缓存，保存在你的浏览器本机。
+        商品信息挖掘会根据你正在查看的商品详情页，在本机生成报告。
+      </li>
+      <li>
+        <strong>用于分析的页面信息。</strong>
+        你打开的阿里国际站页面上可获得的商品与店铺信息。
+        这些信息在浏览器内处理，用于生成分析结果。
+        商品信息挖掘会读取你正在查看的 Alibaba.com 商品详情页上公开可见的商品信息，并在本机生成报告。
+        该功能也可能展示该店铺的橱窗商品。
+      </li>
+      <li>
+        <strong>橱窗商品列表。</strong>
+        当商品信息挖掘展示某店铺的橱窗商品时，ATK Insights 会请求该店铺公开的 <code>featureproductlist</code> 页面，并按店铺域名在本机缓存 30 分钟。
+        店铺洞察报告也可能展示同一批公开橱窗商品，并使用同一份本机缓存。
+      </li>
+      <li>
+        <strong>卖家会话 Cookie（仅特定功能）。</strong>
+        仅在你使用类目 Schema 补采或相关账号切换功能时使用。
+        Cookie 仅用于访问你现有登录已经允许访问的卖家侧页面。
+      </li>
     </ul>
-    <p>如有隐私相关问题，请通过 Chrome 网上应用店 ATK Insights 详情页中的发布者联系方式与我们联系。</p>
-  </div>
+    <p>
+      核心诊断功能需要先在选项页完成鉴权（登录或访问令牌），以便从业务后台加载规则并缓存在本机。
+      凭据与报告默认仅保存在本机。
+    </p>
+
+    <h2>3. 我们如何使用信息</h2>
+    <p>我们仅将上述信息用于：</p>
+    <ul>
+      <li>提供店铺洞察、商品信息挖掘、链接质量检查、链接缺陷扫描，以及抽样 / 批量分析；</li>
+      <li>与你完成鉴权的业务后台同步评估 / 缺陷规则和类目 Schema；</li>
+      <li>在你的设备上记住偏好和最近的本机报告。</li>
+    </ul>
+    <p>
+      我们不出售个人信息。
+      我们不会将扩展数据用于无关广告，或用于与 ATK Insights 功能无关的画像。
+    </p>
+
+    <h2>4. 网络请求与第三方</h2>
+    <ul>
+      <li>
+        <strong>阿里国际站域名</strong>（<code>*.alibaba.com</code>）：
+        用于读取页面，并调用商品页、店铺页和分组页上 ATK Insights 功能所需的接口。
+      </li>
+      <li>
+        <strong>店铺橱窗页面</strong>（该店铺在阿里国际站域名下的公开 <code>featureproductlist</code> 页面）：
+        在 ATK Insights 展示该店铺橱窗商品时请求，包括商品信息挖掘。
+        直接请求不发送 Cookie，也不使用你的 ATK Insights 凭据。
+        若该请求无法读取，ATK Insights 可能在临时标签页中打开同一公开页面，以读取公开可见的列表。
+        结果按店铺域名在本机缓存 30 分钟。
+      </li>
+      <li>
+        <strong>你配置的 API 主机</strong>（默认 <code>https://dts.3biu.cn</code>，或你保存的其他主机）：
+        在鉴权成功且已授予所需主机权限后使用。
+        请求使用你的令牌，调用由你或你的组织运营的 GraphQL API。
+        规则从该后台加载并缓存在本机。
+      </li>
+    </ul>
+    <p>
+      若你将 ATK Insights 连接到第三方或由组织运营的后台，该后台自身的隐私条款也适用于在该服务器上处理的数据。
+    </p>
+
+    <h2>5. 存储与保留</h2>
+    <p>
+      设置与本机缓存会留在你的设备上，直到你清除扩展数据、在 ATK Insights 选项中移除本机缓存，或卸载扩展。
+      橱窗列表按店铺域名在本机缓存 30 分钟。
+      除你的组织所配置的后台外，我们不为最终用户运营单独的 ATK Insights 云端账号数据库。
+      已连接 API 的服务端保留期限，由该 API 的运营方决定。
+    </p>
+
+    <h2>6. 你的选择</h2>
+    <ul>
+      <li>在选项页退出登录，以清除本机凭据。</li>
+      <li>在扩展选项中清除本机 Schema 或报告。</li>
+      <li>在 <code>chrome://extensions</code> → ATK Insights → 详细信息 中撤销可选主机权限。</li>
+      <li>卸载 ATK Insights，以移除其本机扩展存储。</li>
+    </ul>
+
+    <h2>7. 儿童隐私</h2>
+    <p>
+      ATK Insights 面向商务 / 专业用途，不面向 13 岁以下儿童
+      （或你所在司法辖区的同等最低年龄）。我们不会在知情的情况下收集儿童的个人信息。
+    </p>
+
+    <h2>8. 本政策的变更</h2>
+    <p>
+      我们可能不时更新本隐私政策。
+      发布变更时，本页顶部的“最近更新”和“生效日期”会相应修订。
+      更新后继续使用 ATK Insights，即表示接受修订后的政策。
+    </p>
+
+    <h2>9. 联系我们</h2>
+    <p>
+      如有关于 ATK Insights 的隐私问题，请通过 Chrome 网上应用店 ATK Insights 详情页中的支持或联系方式与发布者联系。
+    </p>
+  </article>
 </body>
 </html>
